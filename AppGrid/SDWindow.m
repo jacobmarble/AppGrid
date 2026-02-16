@@ -239,11 +239,13 @@
         NSLog(@"ERROR: Could not change focus to window");
         return NO;
     }
-    
-    ProcessSerialNumber psn;
-    GetProcessForPID([self processIdentifier], &psn);
-    OSStatus focusAppResult = SetFrontProcessWithOptions(&psn, kSetFrontProcessFrontWindowOnly);
-    return focusAppResult == 0;
+
+    NSRunningApplication *app = [NSRunningApplication runningApplicationWithProcessIdentifier:[self processIdentifier]];
+    if (!app) {
+        NSLog(@"ERROR: Could not find running application for pid %d", [self processIdentifier]);
+        return NO;
+    }
+    return [app activateWithOptions:NSApplicationActivateIgnoringOtherApps];
 }
 
 - (pid_t) processIdentifier {
