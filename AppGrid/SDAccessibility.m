@@ -2,18 +2,34 @@
 
 #import <ApplicationServices/ApplicationServices.h>
 
-@implementation SDAccessibility
+@implementation SDAccessibility {
+    NSTimer *_pollTimer;
+}
 
 + (void) setup {
     [[NSDistributedNotificationCenter defaultCenter] addObserver:[self singleton]
                                                         selector:@selector(accessibilityChanged:)
                                                             name:@"com.apple.accessibility.api"
                                                           object:nil];
+
+    [self singleton]->_pollTimer = [NSTimer scheduledTimerWithTimeInterval:5.0
+                                                                   target:[self singleton]
+                                                                 selector:@selector(recache)
+                                                                 userInfo:nil
+                                                                  repeats:YES];
+
     [[self singleton] recache];
 }
 
 - (void) recache {
-    self.isEnabled = [SDAccessibility isEnabled];
+    BOOL enabled = [SDAccessibility isEnabled];
+    if (self.isEnabled != enabled) {
+        self.isEnabled = enabled;
+    }
+}
+
+- (void) dealloc {
+    [_pollTimer invalidate];
 }
 
 + (BOOL) isEnabled {
