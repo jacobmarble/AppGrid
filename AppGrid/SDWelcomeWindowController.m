@@ -27,7 +27,7 @@
 }
 
 + (void) showInstructionsWindow {
-	[NSApp activateIgnoringOtherApps:YES];
+	[NSApp activate];
 	[[[self sharedWelcomeWindowController] window] center];
 	[[self sharedWelcomeWindowController] showWindow:self];
 }
@@ -38,7 +38,6 @@
 
 - (void) windowDidLoad {
     [super windowDidLoad];
-    [[self window] setContentBorderThickness:34.0 forEdge:NSMinYEdge];
 }
 
 @end
@@ -62,7 +61,7 @@
     NSBezierPath *imageClipPath = [NSBezierPath bezierPathWithRoundedRect:imageClipBounds xRadius:r2 yRadius:r2];
     
     // draw border
-    [[NSColor colorWithCalibratedWhite:0.20 alpha:0.60] setFill];
+    [[NSColor colorWithWhite:0.20 alpha:0.60] setFill];
     [borderFillPath fill];
     
     // clip

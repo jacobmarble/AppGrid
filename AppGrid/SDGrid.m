@@ -83,7 +83,7 @@ NSPoint SDMidpoint(NSRect r) {
     }
     
     NSArray* sortedOtherWindows = [closestOtherWindows sortedArrayUsingComparator:^NSComparisonResult(NSDictionary* pair1, NSDictionary* pair2) {
-        return [[pair1 objectForKey:@"score"] compare: [pair2 objectForKey:@"score"]];
+        return [pair1[@"score"] compare: pair2[@"score"]];
     }];
     
     return sortedOtherWindows;

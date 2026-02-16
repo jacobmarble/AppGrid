@@ -12,7 +12,7 @@
 @implementation SDWindow
 
 + (CGRect) realFrameForScreen:(NSScreen*)screen {
-    NSScreen* primaryScreen = [[NSScreen screens] objectAtIndex:0];
+    NSScreen* primaryScreen = [NSScreen screens][0];
     return SDRealFrameForScreenFrames([primaryScreen frame], [screen visibleFrame]);
 }
 
@@ -210,7 +210,7 @@
     if (idx == [screens count])
         idx = 0;
     
-    NSScreen* nextScreen = [screens objectAtIndex:idx];
+    NSScreen* nextScreen = screens[idx];
     [self moveToGridProps:[self gridProps] onScreen:nextScreen];
 }
 
@@ -224,7 +224,7 @@
     if (idx == -1)
         idx = [screens count] - 1;
     
-    NSScreen* nextScreen = [screens objectAtIndex:idx];
+    NSScreen* nextScreen = screens[idx];
     [self moveToGridProps:[self gridProps] onScreen:nextScreen];
 }
 

@@ -27,12 +27,12 @@
 }
 
 - (IBAction) reallyShowAboutPanel:(id)sender {
-    [NSApp activateIgnoringOtherApps:YES];
+    [NSApp activate];
     [NSApp orderFrontStandardAboutPanel:sender];
 }
 
 - (IBAction) showHotKeysWindow:(id)sender {
-    [NSApp activateIgnoringOtherApps:YES];
+    [NSApp activate];
     [[SDPreferencesWindowController singleton] showWindow: sender];
 }
 

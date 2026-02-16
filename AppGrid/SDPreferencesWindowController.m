@@ -71,7 +71,7 @@
 
 - (BOOL) showAccessibilityWarningIfNeeded {
     if (!self.accessibility.isEnabled) {
-        [NSApp activateIgnoringOtherApps: YES];
+        [NSApp activate];
         [self showWindow: nil];
     }
     
@@ -96,9 +96,9 @@
 
 - (NSImage*) isAccessibilityEnabledImage {
     if (self.accessibility.isEnabled)
-        return [NSImage imageNamed:NSImageNameStatusAvailable];
+        return [NSImage imageWithSystemSymbolName:@"checkmark.circle.fill" accessibilityDescription:nil];
     else
-        return [NSImage imageNamed:NSImageNameStatusPartiallyAvailable];
+        return [NSImage imageWithSystemSymbolName:@"exclamationmark.triangle.fill" accessibilityDescription:nil];
 }
 
 + (NSSet*) keyPathsForValuesAffectingMaybeEnableAccessibilityString {
@@ -142,8 +142,8 @@
     self.shrinkToUpperRowShortcutView.associatedUserDefaultsKey = MyShrinkToUpperRowShortcutKey;
     self.fillEntireColumnShortcutView.associatedUserDefaultsKey = MyFillEntireColumnShortcutKey;
     
-    [self.openAtLoginButton setState: [SDOpenAtLogin opensAtLogin] ? NSOnState : NSOffState];
-    [self.toggleMarginsButton setState: [SDPreferences usesWindowMargins] ? NSOnState : NSOffState];
+    [self.openAtLoginButton setState: [SDOpenAtLogin opensAtLogin] ? NSControlStateValueOn : NSControlStateValueOff];
+    [self.toggleMarginsButton setState: [SDPreferences usesWindowMargins] ? NSControlStateValueOn : NSControlStateValueOff];
     
     self.marginWidthLabel.integerValue = [SDPreferences windowMargins];
     self.marginStepper.integerValue = [SDPreferences windowMargins];
