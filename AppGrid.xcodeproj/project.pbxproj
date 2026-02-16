@@ -32,7 +32,22 @@
 		94F2E1D819F89C140089E4CA /* SDAccessibility.m in Sources */ = {isa = PBXBuildFile; fileRef = 94F2E1D719F89C140089E4CA /* SDAccessibility.m */; };
 		94F2E1DA19F8A27C0089E4CA /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 94F2E1D919F8A27C0089E4CA /* Credits.rtf */; };
 		94FED95D1E8746CC003D5626 /* statusitem@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 94FED95C1E8746CC003D5626 /* statusitem@2x.png */; };
+		AA0001012C000001000A0001 /* SDGridMath.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0001032C000001000A0001 /* SDGridMath.m */; };
+		AA0001052C000001000A0001 /* AppGridTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0001042C000001000A0001 /* AppGridTests.m */; };
+		AA0001062C000001000A0001 /* SDGridMath.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0001032C000001000A0001 /* SDGridMath.m */; };
+		AA0001072C000001000A0001 /* SDPreferences.m in Sources */ = {isa = PBXBuildFile; fileRef = 94D6C0C116E0DDD700868523 /* SDPreferences.m */; };
+		AA0001132C000001000A0001 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 94ED279B16E01A440044ED33 /* Cocoa.framework */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AA00010A2C000001000A0001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 94ED279016E01A440044ED33 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 94ED279716E01A440044ED33;
+			remoteInfo = AppGrid;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		942D393F16F3898D006D869C /* WelcomeWindow.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = WelcomeWindow.xib; sourceTree = "<group>"; };
@@ -77,6 +92,10 @@
 		94F2E1D719F89C140089E4CA /* SDAccessibility.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SDAccessibility.m; sourceTree = "<group>"; };
 		94F2E1D919F8A27C0089E4CA /* Credits.rtf */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.rtf; path = Credits.rtf; sourceTree = "<group>"; };
 		94FED95C1E8746CC003D5626 /* statusitem@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "statusitem@2x.png"; sourceTree = "<group>"; };
+		AA0001022C000001000A0001 /* SDGridMath.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SDGridMath.h; sourceTree = "<group>"; };
+		AA0001032C000001000A0001 /* SDGridMath.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SDGridMath.m; sourceTree = "<group>"; };
+		AA0001042C000001000A0001 /* AppGridTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AppGridTests.m; sourceTree = "<group>"; };
+		AA0001082C000001000A0001 /* AppGridTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AppGridTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -86,6 +105,14 @@
 			files = (
 				94ED27F416E026370044ED33 /* Carbon.framework in Frameworks */,
 				94ED279C16E01A440044ED33 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA0001092C000001000A0001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0001132C000001000A0001 /* Cocoa.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -119,6 +146,7 @@
 			isa = PBXGroup;
 			children = (
 				94ED27A116E01A440044ED33 /* AppGrid */,
+				AA00010B2C000001000A0001 /* AppGridTests */,
 				94ED279A16E01A440044ED33 /* Frameworks */,
 				94ED279916E01A440044ED33 /* Products */,
 			);
@@ -128,6 +156,7 @@
 			isa = PBXGroup;
 			children = (
 				94ED279816E01A440044ED33 /* AppGrid.app */,
+				AA0001082C000001000A0001 /* AppGridTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -202,6 +231,8 @@
 				94ED27F716E02A900044ED33 /* SDWindow.m */,
 				94D6C0C316E0DF4300868523 /* SDGrid.h */,
 				94D6C0C416E0DF4300868523 /* SDGrid.m */,
+				AA0001022C000001000A0001 /* SDGridMath.h */,
+				AA0001032C000001000A0001 /* SDGridMath.m */,
 			);
 			name = "Window Manager";
 			sourceTree = "<group>";
@@ -228,6 +259,14 @@
 			name = Preferences;
 			sourceTree = "<group>";
 		};
+		AA00010B2C000001000A0001 /* AppGridTests */ = {
+			isa = PBXGroup;
+			children = (
+				AA0001042C000001000A0001 /* AppGridTests.m */,
+			);
+			path = AppGridTests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -247,6 +286,24 @@
 			productName = AppGrid;
 			productReference = 94ED279816E01A440044ED33 /* AppGrid.app */;
 			productType = "com.apple.product-type.application";
+		};
+		AA00010C2C000001000A0001 /* AppGridTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA0001102C000001000A0001 /* Build configuration list for PBXNativeTarget "AppGridTests" */;
+			buildPhases = (
+				AA00010D2C000001000A0001 /* Sources */,
+				AA0001092C000001000A0001 /* Frameworks */,
+				AA00010E2C000001000A0001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA00010F2C000001000A0001 /* PBXTargetDependency */,
+			);
+			name = AppGridTests;
+			productName = AppGridTests;
+			productReference = AA0001082C000001000A0001 /* AppGridTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -271,6 +328,7 @@
 			projectRoot = "";
 			targets = (
 				94ED279716E01A440044ED33 /* AppGrid */,
+				AA00010C2C000001000A0001 /* AppGridTests */,
 			);
 		};
 /* End PBXProject section */
@@ -289,6 +347,13 @@
 				9449AA1419FADBB900095E6E /* Images.xcassets in Resources */,
 				949B57DF19F8A38600F412CF /* MainMenu.xib in Resources */,
 				94FED95D1E8746CC003D5626 /* statusitem@2x.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00010E2C000001000A0001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -313,10 +378,29 @@
 				947C108616E7971E00B1D52E /* SDOpenAtLogin.m in Sources */,
 				94F2E1D819F89C140089E4CA /* SDAccessibility.m in Sources */,
 				942D394516F3898D006D869C /* SDWelcomeWindowController.m in Sources */,
+				AA0001012C000001000A0001 /* SDGridMath.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00010D2C000001000A0001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0001052C000001000A0001 /* AppGridTests.m in Sources */,
+				AA0001062C000001000A0001 /* SDGridMath.m in Sources */,
+				AA0001072C000001000A0001 /* SDPreferences.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AA00010F2C000001000A0001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 94ED279716E01A440044ED33 /* AppGrid */;
+			targetProxy = AA00010A2C000001000A0001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		94ED27B316E01A440044ED33 /* Debug */ = {
@@ -453,6 +537,38 @@
 			};
 			name = Release;
 		};
+		AA0001112C000001000A0001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/AppGrid";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sdegutis.AppGridTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AppGrid.app/Contents/MacOS/AppGrid";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+			name = Debug;
+		};
+		AA0001122C000001000A0001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/AppGrid";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.sdegutis.AppGridTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AppGrid.app/Contents/MacOS/AppGrid";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -470,6 +586,15 @@
 			buildConfigurations = (
 				94ED27B616E01A440044ED33 /* Debug */,
 				94ED27B716E01A440044ED33 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA0001102C000001000A0001 /* Build configuration list for PBXNativeTarget "AppGridTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA0001112C000001000A0001 /* Debug */,
+				AA0001122C000001000A0001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

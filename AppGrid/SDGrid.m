@@ -1,6 +1,7 @@
 #import "SDGrid.h"
 
 #import "SDAccessibility.h"
+#import "SDGridMath.h"
 #import "SDPreferencesWindowController.h"
 #import "MASShortcut+UserDefaults.h"
 #import "SDWindow.h"
@@ -73,12 +74,7 @@ NSPoint SDMidpoint(NSRect r) {
         if (shouldDisregardFn(deltaX, deltaY))
             continue;
         
-        double angle = atan2(deltaY, deltaX);
-        double distance = hypot(deltaX, deltaY);
-        
-        double angleDifference = whichDirectionFn(angle);
-        
-        double score = distance / cos(angleDifference / 2.0);
+        double score = SDDirectionScore(deltaX, deltaY, whichDirectionFn);
         
         [closestOtherWindows addObject:@{
          @"score": @(score),

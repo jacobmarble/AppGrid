@@ -1,5 +1,6 @@
 #import "SDWindow.h"
 
+#import "SDGridMath.h"
 #import "SDPreferences.h"
 
 @interface SDWindow ()
@@ -12,9 +13,7 @@
 
 + (CGRect) realFrameForScreen:(NSScreen*)screen {
     NSScreen* primaryScreen = [[NSScreen screens] objectAtIndex:0];
-    CGRect f = [screen visibleFrame];
-    f.origin.y = NSHeight([primaryScreen frame]) - NSHeight(f) - f.origin.y;
-    return f;
+    return SDRealFrameForScreenFrames([primaryScreen frame], [screen visibleFrame]);
 }
 
 + (NSArray*) allWindows {
@@ -95,40 +94,14 @@
 
 - (CGRect) gridProps {
     CGRect winFrame = [self frame];
-    
     CGRect screenRect = [SDWindow realFrameForScreen:[self screen]];
-    double thirdScrenWidth = screenRect.size.width / [SDPreferences width];
-    double halfScreenHeight = screenRect.size.height / 2.0;
-    
-    CGRect gridProps;
-    
-    gridProps.origin.x = round((winFrame.origin.x - NSMinX(screenRect)) / thirdScrenWidth);
-    gridProps.origin.y = round((winFrame.origin.y - NSMinY(screenRect)) / halfScreenHeight);
-    
-    gridProps.size.width = MAX(round(winFrame.size.width / thirdScrenWidth), 1);
-    gridProps.size.height = MAX(round(winFrame.size.height / halfScreenHeight), 1);
-    
-    return gridProps;
+    return SDPixelToGrid(winFrame, screenRect, [SDPreferences width]);
 }
 
 - (void) moveToGridProps:(CGRect)gridProps onScreen:(NSScreen*)screen {
     CGRect screenRect = [SDWindow realFrameForScreen:screen];
-    
-    double thirdScrenWidth = screenRect.size.width / [SDPreferences width];
-    double halfScreenHeight = screenRect.size.height / 2.0;
-    
-    CGRect newFrame;
-    
-    newFrame.origin.x = (gridProps.origin.x * thirdScrenWidth) + NSMinX(screenRect);
-    newFrame.origin.y = (gridProps.origin.y * halfScreenHeight) + NSMinY(screenRect);
-    newFrame.size.width = gridProps.size.width * thirdScrenWidth;
-    newFrame.size.height = gridProps.size.height * halfScreenHeight;
-    
-    if ([SDPreferences usesWindowMargins])
-        newFrame = NSInsetRect(newFrame, [SDPreferences windowMargins], [SDPreferences windowMargins]);
-    
-    newFrame = NSIntegralRect(newFrame);
-    
+    CGRect newFrame = SDGridToPixel(gridProps, screenRect, [SDPreferences width],
+                                    [SDPreferences usesWindowMargins], [SDPreferences windowMargins]);
     [self setFrame:newFrame];
 }
 
