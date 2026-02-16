@@ -1,4 +1,4 @@
 #import <Cocoa/Cocoa.h>
 
-@interface SDAppDelegate : NSObject <NSApplicationDelegate, NSUserNotificationCenterDelegate>
+@interface SDAppDelegate : NSObject <NSApplicationDelegate>
 @end
