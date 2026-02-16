@@ -16,11 +16,10 @@
 - (void) loadStatusItem {
     NSImage* statusItemImage = [NSImage imageNamed:@"statusitem"];
     [statusItemImage setTemplate:YES];
-    
+
     self.statusItem = [[NSStatusBar systemStatusBar] statusItemWithLength:NSSquareStatusItemLength];
-    [self.statusItem setImage:statusItemImage];
-    [self.statusItem setHighlightMode:YES];
-    [self.statusItem setMenu:self.statusBarMenu];
+    self.statusItem.button.image = statusItemImage;
+    self.statusItem.menu = self.statusBarMenu;
 }
 
 - (void) awakeFromNib {
