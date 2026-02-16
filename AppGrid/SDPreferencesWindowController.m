@@ -156,27 +156,21 @@
     [super showWindow: sender];
 }
 
-- (void) resetKeysSheetDidEnd:(NSWindow *)sheet returnCode:(int)returnCode contextInfo:(void  *)contextInfo; {
-    if (returnCode == NSAlertAlternateReturn) {
-        NSDictionary* defaults = [NSDictionary dictionaryWithContentsOfURL:[[NSBundle mainBundle] URLForResource:@"defaults" withExtension:@"plist"]];
-        for (NSString* key in defaults) {
-            NSData* val = [defaults objectForKey:key];
-            [[NSUserDefaults standardUserDefaults] setObject:val forKey:key];
-        }
-    }
-}
-
 - (IBAction) resetToDefaults:(id)sender {
-    NSBeginAlertSheet(@"Really reset to the default keys?",
-                      @"Do Nothing",
-                      @"Reset Keys",
-                      nil,
-                      [sender window],
-                      self,
-                      @selector(resetKeysSheetDidEnd:returnCode:contextInfo:),
-                      NULL,
-                      NULL,
-                      @"This will discard your custom AppGrid hot keys.");
+    NSAlert *alert = [[NSAlert alloc] init];
+    alert.messageText = @"Really reset to the default keys?";
+    alert.informativeText = @"This will discard your custom AppGrid hot keys.";
+    [alert addButtonWithTitle:@"Do Nothing"];
+    [alert addButtonWithTitle:@"Reset Keys"];
+    [alert beginSheetModalForWindow:[sender window] completionHandler:^(NSModalResponse returnCode) {
+        if (returnCode == NSAlertSecondButtonReturn) {
+            NSDictionary* defaults = [NSDictionary dictionaryWithContentsOfURL:[[NSBundle mainBundle] URLForResource:@"defaults" withExtension:@"plist"]];
+            for (NSString* key in defaults) {
+                NSData* val = [defaults objectForKey:key];
+                [[NSUserDefaults standardUserDefaults] setObject:val forKey:key];
+            }
+        }
+    }];
 }
 
 @end
