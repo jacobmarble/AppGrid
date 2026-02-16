@@ -8,19 +8,19 @@ on:
 
 jobs:
   macos:
-    runs-on: macOS-latest
+    runs-on: macos-15 # Pinned to match MACOSX_DEPLOYMENT_TARGET
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
       - name: Increment Version
         run: ./version.sh
-      - uses: EndBug/add-and-commit@v7
+      - uses: EndBug/add-and-commit@v9
         with:
           default_author: github_actions
       - name: Build
         run: make release
       - name: Upload artifacts
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v4
         with:
           name: build
           path: .
@@ -34,7 +34,7 @@ jobs:
         uses: actions/download-artifact@v4.1.7
         with:
           name: build
-      - uses: "marvinpinto/action-automatic-releases@latest"
+      - uses: "marvinpinto/action-automatic-releases@d68defdd11f9dcc7f52f35c1b7c236ee7513bcc1" # latest (repo archived)
         with:
           repo_token: "${{ secrets.GITHUB_TOKEN }}"
           automatic_release_tag: "latest"
