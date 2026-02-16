@@ -37,8 +37,15 @@
 }
 
 - (void) setupDefaults {
-    NSMutableDictionary* defaults = [[NSDictionary dictionaryWithContentsOfURL:[[NSBundle mainBundle] URLForResource:@"defaults" withExtension:@"plist"]] mutableCopy];
-    [[NSUserDefaults standardUserDefaults] registerDefaults: defaults];
+    NSURL *url = [[NSBundle mainBundle] URLForResource:@"defaults" withExtension:@"plist"];
+    NSData *data = [NSData dataWithContentsOfURL:url];
+    NSError *error = nil;
+    NSDictionary *defaults = [NSPropertyListSerialization propertyListWithData:data options:NSPropertyListImmutable format:NULL error:&error];
+    if (error) {
+        NSLog(@"Failed to load defaults.plist: %@", error);
+        return;
+    }
+    [[NSUserDefaults standardUserDefaults] registerDefaults:defaults];
 }
 
 - (void) applicationDidFinishLaunching:(NSNotification *)aNotification {

@@ -164,10 +164,16 @@
     [alert addButtonWithTitle:@"Reset Keys"];
     [alert beginSheetModalForWindow:[sender window] completionHandler:^(NSModalResponse returnCode) {
         if (returnCode == NSAlertSecondButtonReturn) {
-            NSDictionary* defaults = [NSDictionary dictionaryWithContentsOfURL:[[NSBundle mainBundle] URLForResource:@"defaults" withExtension:@"plist"]];
+            NSURL *url = [[NSBundle mainBundle] URLForResource:@"defaults" withExtension:@"plist"];
+            NSData *data = [NSData dataWithContentsOfURL:url];
+            NSError *error = nil;
+            NSDictionary *defaults = [NSPropertyListSerialization propertyListWithData:data options:NSPropertyListImmutable format:NULL error:&error];
+            if (error) {
+                NSLog(@"Failed to load defaults.plist: %@", error);
+                return;
+            }
             for (NSString* key in defaults) {
-                NSData* val = [defaults objectForKey:key];
-                [[NSUserDefaults standardUserDefaults] setObject:val forKey:key];
+                [[NSUserDefaults standardUserDefaults] setObject:defaults[key] forKey:key];
             }
         }
     }];
