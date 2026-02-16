@@ -1,7 +1,6 @@
 #import "SDAccessibility.h"
 
-extern Boolean AXIsProcessTrustedWithOptions(CFDictionaryRef options);
-extern CFStringRef kAXTrustedCheckOptionPrompt __attribute__((weak_import));
+#import <ApplicationServices/ApplicationServices.h>
 
 @implementation SDAccessibility
 
