@@ -2,67 +2,22 @@
 
 @implementation SDOpenAtLogin
 
-+ (LSSharedFileListRef) sharedFileList {
-    static LSSharedFileListRef sharedFileList;
-    static dispatch_once_t onceToken;
-    dispatch_once(&onceToken, ^{
-        sharedFileList = LSSharedFileListCreate(NULL, kLSSharedFileListSessionLoginItems, NULL);
-    });
-    return sharedFileList;
-}
-
 + (void) setOpensAtLogin:(BOOL)opensAtLogin {
-    NSURL *appURL = [[[NSBundle mainBundle] bundleURL] fileReferenceURL];
-    
+    NSError *error = nil;
     if (opensAtLogin) {
-        LSSharedFileListItemRef result = LSSharedFileListInsertItemURL([self sharedFileList],
-                                                                       kLSSharedFileListItemLast,
-                                                                       NULL,
-                                                                       NULL,
-                                                                       (__bridge CFURLRef)appURL,
-                                                                       NULL,
-                                                                       NULL);
-        CFRelease(result);
+        if (![SMAppService.mainAppService registerAndReturnError:&error]) {
+            NSLog(@"Failed to register login item: %@", error);
+        }
     }
     else {
-        UInt32 seed;
-        NSArray *sharedFileListArray = (__bridge_transfer NSArray*)LSSharedFileListCopySnapshot([self sharedFileList], &seed);
-        for (id item in sharedFileListArray) {
-            LSSharedFileListItemRef sharedFileItem = (__bridge LSSharedFileListItemRef)item;
-            CFURLRef url = NULL;
-            
-            OSStatus result = LSSharedFileListItemResolve(sharedFileItem, 0, &url, NULL);
-            if (result == noErr && url != nil) {
-                if ([appURL isEqual: [(__bridge NSURL*)url fileReferenceURL]])
-                    LSSharedFileListItemRemove([self sharedFileList], sharedFileItem);
-                
-                CFRelease(url);
-            }
+        if (![SMAppService.mainAppService unregisterAndReturnError:&error]) {
+            NSLog(@"Failed to unregister login item: %@", error);
         }
     }
 }
 
 + (BOOL) opensAtLogin {
-    NSURL *appURL = [[[NSBundle mainBundle] bundleURL] fileReferenceURL];
-    
-    UInt32 seed;
-    NSArray *sharedFileListArray = (__bridge_transfer NSArray*)LSSharedFileListCopySnapshot([self sharedFileList], &seed);
-    for (id item in sharedFileListArray) {
-        LSSharedFileListItemRef sharedFileItem = (__bridge LSSharedFileListItemRef)item;
-        CFURLRef url = NULL;
-        
-        OSStatus result = LSSharedFileListItemResolve(sharedFileItem, 0, &url, NULL);
-        if (result == noErr && url != NULL) {
-            BOOL foundIt = [appURL isEqual: [(__bridge NSURL*)url fileReferenceURL]];
-            
-            CFRelease(url);
-            
-            if (foundIt)
-                return YES;
-        }
-    }
-    
-    return NO;
+    return SMAppService.mainAppService.status == SMAppServiceStatusEnabled;
 }
 
 @end

@@ -37,6 +37,7 @@
 		AA0001062C000001000A0001 /* SDGridMath.m in Sources */ = {isa = PBXBuildFile; fileRef = AA0001032C000001000A0001 /* SDGridMath.m */; };
 		AA0001072C000001000A0001 /* SDPreferences.m in Sources */ = {isa = PBXBuildFile; fileRef = 94D6C0C116E0DDD700868523 /* SDPreferences.m */; };
 		AA0001132C000001000A0001 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 94ED279B16E01A440044ED33 /* Cocoa.framework */; };
+		AA0002012C000002000A0001 /* ServiceManagement.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0002022C000002000A0001 /* ServiceManagement.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -96,6 +97,7 @@
 		AA0001032C000001000A0001 /* SDGridMath.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SDGridMath.m; sourceTree = "<group>"; };
 		AA0001042C000001000A0001 /* AppGridTests.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AppGridTests.m; sourceTree = "<group>"; };
 		AA0001082C000001000A0001 /* AppGridTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AppGridTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0002022C000002000A0001 /* ServiceManagement.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ServiceManagement.framework; path = System/Library/Frameworks/ServiceManagement.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -105,6 +107,7 @@
 			files = (
 				94ED27F416E026370044ED33 /* Carbon.framework in Frameworks */,
 				94ED279C16E01A440044ED33 /* Cocoa.framework in Frameworks */,
+				AA0002012C000002000A0001 /* ServiceManagement.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -166,6 +169,7 @@
 			children = (
 				94ED27F316E026360044ED33 /* Carbon.framework */,
 				94ED279B16E01A440044ED33 /* Cocoa.framework */,
+				AA0002022C000002000A0001 /* ServiceManagement.framework */,
 				94ED279D16E01A440044ED33 /* Other Frameworks */,
 			);
 			name = Frameworks;
