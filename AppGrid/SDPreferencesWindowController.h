@@ -1,5 +1,5 @@
 #import <Cocoa/Cocoa.h>
-#import "MASShortcutView.h"
+#import <ShortcutRecorder/ShortcutRecorder.h>
 
 #define MyAlignAllToGridShortcutKey @"MyAlignAllToGridShortcutKey"
 #define MyAlignThisToGridShortcutKey @"MyAlignThisToGridShortcutKey"

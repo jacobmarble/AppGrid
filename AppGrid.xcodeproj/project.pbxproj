@@ -18,12 +18,6 @@
 		94D6C0DF16E0EA8E00868523 /* sd_intro.png in Resources */ = {isa = PBXBuildFile; fileRef = 94D6C0DB16E0EA8E00868523 /* sd_intro.png */; };
 		94ED279C16E01A440044ED33 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 94ED279B16E01A440044ED33 /* Cocoa.framework */; };
 		94ED27AF16E01A440044ED33 /* SDAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 94ED27AE16E01A440044ED33 /* SDAppDelegate.m */; };
-		94ED27EC16E024F20044ED33 /* MASShortcut.m in Sources */ = {isa = PBXBuildFile; fileRef = 94ED27E316E024F20044ED33 /* MASShortcut.m */; };
-		94ED27ED16E024F20044ED33 /* MASShortcut+Monitoring.m in Sources */ = {isa = PBXBuildFile; fileRef = 94ED27E516E024F20044ED33 /* MASShortcut+Monitoring.m */; };
-		94ED27EE16E024F20044ED33 /* MASShortcut+UserDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = 94ED27E716E024F20044ED33 /* MASShortcut+UserDefaults.m */; };
-		94ED27EF16E024F20044ED33 /* MASShortcutView.m in Sources */ = {isa = PBXBuildFile; fileRef = 94ED27E916E024F20044ED33 /* MASShortcutView.m */; };
-		94ED27F016E024F20044ED33 /* MASShortcutView+UserDefaults.m in Sources */ = {isa = PBXBuildFile; fileRef = 94ED27EB16E024F20044ED33 /* MASShortcutView+UserDefaults.m */; };
-		94ED27F416E026370044ED33 /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 94ED27F316E026360044ED33 /* Carbon.framework */; };
 		94ED27F816E02A900044ED33 /* SDWindow.m in Sources */ = {isa = PBXBuildFile; fileRef = 94ED27F716E02A900044ED33 /* SDWindow.m */; };
 		94ED27FE16E034820044ED33 /* SDPreferencesWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 94ED27FC16E034820044ED33 /* SDPreferencesWindowController.m */; };
 		94ED27FF16E034820044ED33 /* PreferencesWindow.xib in Resources */ = {isa = PBXBuildFile; fileRef = 94ED27FD16E034820044ED33 /* PreferencesWindow.xib */; };
@@ -72,17 +66,6 @@
 		94ED27A316E01A440044ED33 /* AppGrid-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "AppGrid-Info.plist"; sourceTree = "<group>"; };
 		94ED27AD16E01A440044ED33 /* SDAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SDAppDelegate.h; sourceTree = "<group>"; };
 		94ED27AE16E01A440044ED33 /* SDAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SDAppDelegate.m; sourceTree = "<group>"; };
-		94ED27E216E024F20044ED33 /* MASShortcut.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MASShortcut.h; sourceTree = "<group>"; };
-		94ED27E316E024F20044ED33 /* MASShortcut.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MASShortcut.m; sourceTree = "<group>"; };
-		94ED27E416E024F20044ED33 /* MASShortcut+Monitoring.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "MASShortcut+Monitoring.h"; sourceTree = "<group>"; };
-		94ED27E516E024F20044ED33 /* MASShortcut+Monitoring.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "MASShortcut+Monitoring.m"; sourceTree = "<group>"; };
-		94ED27E616E024F20044ED33 /* MASShortcut+UserDefaults.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "MASShortcut+UserDefaults.h"; sourceTree = "<group>"; };
-		94ED27E716E024F20044ED33 /* MASShortcut+UserDefaults.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "MASShortcut+UserDefaults.m"; sourceTree = "<group>"; };
-		94ED27E816E024F20044ED33 /* MASShortcutView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MASShortcutView.h; sourceTree = "<group>"; };
-		94ED27E916E024F20044ED33 /* MASShortcutView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MASShortcutView.m; sourceTree = "<group>"; };
-		94ED27EA16E024F20044ED33 /* MASShortcutView+UserDefaults.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "MASShortcutView+UserDefaults.h"; sourceTree = "<group>"; };
-		94ED27EB16E024F20044ED33 /* MASShortcutView+UserDefaults.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "MASShortcutView+UserDefaults.m"; sourceTree = "<group>"; };
-		94ED27F316E026360044ED33 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = System/Library/Frameworks/Carbon.framework; sourceTree = SDKROOT; };
 		94ED27F616E02A900044ED33 /* SDWindow.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SDWindow.h; sourceTree = "<group>"; };
 		94ED27F716E02A900044ED33 /* SDWindow.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SDWindow.m; sourceTree = "<group>"; };
 		94ED27FB16E034820044ED33 /* SDPreferencesWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SDPreferencesWindowController.h; sourceTree = "<group>"; };
@@ -106,7 +89,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				94ED27F416E026370044ED33 /* Carbon.framework in Frameworks */,
 				94ED279C16E01A440044ED33 /* Cocoa.framework in Frameworks */,
 				AA0002012C000002000A0001 /* ServiceManagement.framework in Frameworks */,
 				AA0003012C000003000A0001 /* ShortcutRecorder in Frameworks */,
@@ -169,7 +151,6 @@
 		94ED279A16E01A440044ED33 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				94ED27F316E026360044ED33 /* Carbon.framework */,
 				94ED279B16E01A440044ED33 /* Cocoa.framework */,
 				AA0002022C000002000A0001 /* ServiceManagement.framework */,
 				94ED279D16E01A440044ED33 /* Other Frameworks */,
@@ -194,7 +175,6 @@
 				94ED27F516E02A770044ED33 /* Window Manager */,
 				94F2E1DB19F8A2F00089E4CA /* Preferences */,
 				941E6B4E16E668D100B4FBA3 /* SDFramework */,
-				94ED27E116E024EA0044ED33 /* GlobalShortcuts */,
 				94ED27A216E01A440044ED33 /* Supporting Files */,
 			);
 			path = AppGrid;
@@ -211,23 +191,6 @@
 				94F2E1D919F8A27C0089E4CA /* Credits.rtf */,
 			);
 			name = "Supporting Files";
-			sourceTree = "<group>";
-		};
-		94ED27E116E024EA0044ED33 /* GlobalShortcuts */ = {
-			isa = PBXGroup;
-			children = (
-				94ED27E216E024F20044ED33 /* MASShortcut.h */,
-				94ED27E316E024F20044ED33 /* MASShortcut.m */,
-				94ED27E416E024F20044ED33 /* MASShortcut+Monitoring.h */,
-				94ED27E516E024F20044ED33 /* MASShortcut+Monitoring.m */,
-				94ED27E616E024F20044ED33 /* MASShortcut+UserDefaults.h */,
-				94ED27E716E024F20044ED33 /* MASShortcut+UserDefaults.m */,
-				94ED27E816E024F20044ED33 /* MASShortcutView.h */,
-				94ED27E916E024F20044ED33 /* MASShortcutView.m */,
-				94ED27EA16E024F20044ED33 /* MASShortcutView+UserDefaults.h */,
-				94ED27EB16E024F20044ED33 /* MASShortcutView+UserDefaults.m */,
-			);
-			name = GlobalShortcuts;
 			sourceTree = "<group>";
 		};
 		94ED27F516E02A770044ED33 /* Window Manager */ = {
@@ -377,11 +340,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				94ED27AF16E01A440044ED33 /* SDAppDelegate.m in Sources */,
-				94ED27EC16E024F20044ED33 /* MASShortcut.m in Sources */,
-				94ED27ED16E024F20044ED33 /* MASShortcut+Monitoring.m in Sources */,
-				94ED27EE16E024F20044ED33 /* MASShortcut+UserDefaults.m in Sources */,
-				94ED27EF16E024F20044ED33 /* MASShortcutView.m in Sources */,
-				94ED27F016E024F20044ED33 /* MASShortcutView+UserDefaults.m in Sources */,
 				94ED27F816E02A900044ED33 /* SDWindow.m in Sources */,
 				94ED27FE16E034820044ED33 /* SDPreferencesWindowController.m in Sources */,
 				94D6C0C216E0DDD700868523 /* SDPreferences.m in Sources */,

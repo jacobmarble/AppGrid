@@ -1,36 +1,36 @@
 #import "SDPreferencesWindowController.h"
 #import "SDAccessibility.h"
-#import "MASShortcutView+UserDefaults.h"
+#import <ShortcutRecorder/ShortcutRecorder.h>
 #import "SDOpenAtLogin.h"
 #import "SDPreferences.h"
 
 @interface SDPreferencesWindowController ()
 
-@property (nonatomic, weak) IBOutlet MASShortcutView *alignAllToGridShortcutView;
-@property (nonatomic, weak) IBOutlet MASShortcutView *alignThisToGridShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *alignAllToGridShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *alignThisToGridShortcutView;
 
-@property (nonatomic, weak) IBOutlet MASShortcutView *moveNextScreenShortcutView;
-@property (nonatomic, weak) IBOutlet MASShortcutView *movePrevScreenShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *moveNextScreenShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *movePrevScreenShortcutView;
 
-@property (nonatomic, weak) IBOutlet MASShortcutView *moveLeftShortcutView;
-@property (nonatomic, weak) IBOutlet MASShortcutView *moveRightShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *moveLeftShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *moveRightShortcutView;
 
-@property (nonatomic, weak) IBOutlet MASShortcutView *growRightShortcutView;
-@property (nonatomic, weak) IBOutlet MASShortcutView *shrinkRightShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *growRightShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *shrinkRightShortcutView;
 
-@property (nonatomic, weak) IBOutlet MASShortcutView *increaseGridWidthShortcutView;
-@property (nonatomic, weak) IBOutlet MASShortcutView *decreaseGridWidthShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *increaseGridWidthShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *decreaseGridWidthShortcutView;
 
-@property (nonatomic, weak) IBOutlet MASShortcutView *maximizeShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *maximizeShortcutView;
 
-@property (nonatomic, weak) IBOutlet MASShortcutView *shrinkToUpperRowShortcutView;
-@property (nonatomic, weak) IBOutlet MASShortcutView *shrinkToLowerRowShortcutView;
-@property (nonatomic, weak) IBOutlet MASShortcutView *fillEntireColumnShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *shrinkToUpperRowShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *shrinkToLowerRowShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *fillEntireColumnShortcutView;
 
-@property (nonatomic, weak) IBOutlet MASShortcutView *focusWindowLeftShortcutView;
-@property (nonatomic, weak) IBOutlet MASShortcutView *focusWindowRightShortcutView;
-@property (nonatomic, weak) IBOutlet MASShortcutView *focusWindowUpShortcutView;
-@property (nonatomic, weak) IBOutlet MASShortcutView *focusWindowDownShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *focusWindowLeftShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *focusWindowRightShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *focusWindowUpShortcutView;
+@property (nonatomic, weak) IBOutlet SRRecorderControl *focusWindowDownShortcutView;
 
 @property IBOutlet NSButton* checkForUpdatesButton;
 @property IBOutlet NSButton* openAtLoginButton;
@@ -113,34 +113,41 @@
     return @"PreferencesWindow";
 }
 
+- (void)bindRecorder:(SRRecorderControl *)recorder toDefaultsKey:(NSString *)key controller:(NSUserDefaultsController *)controller {
+    NSString *keyPath = [NSString stringWithFormat:@"values.%@", key];
+    [recorder bind:NSValueBinding toObject:controller withKeyPath:keyPath options:nil];
+}
+
 - (void)windowDidLoad {
     [super windowDidLoad];
     
-    self.alignAllToGridShortcutView.associatedUserDefaultsKey = MyAlignAllToGridShortcutKey;
-    self.alignThisToGridShortcutView.associatedUserDefaultsKey = MyAlignThisToGridShortcutKey;
-    
-    self.moveNextScreenShortcutView.associatedUserDefaultsKey = MyMoveNextScreenShortcutKey;
-    self.movePrevScreenShortcutView.associatedUserDefaultsKey = MyMovePrevScreenShortcutKey;
-    
-    self.moveLeftShortcutView.associatedUserDefaultsKey = MyMoveLeftShortcutKey;
-    self.moveRightShortcutView.associatedUserDefaultsKey = MyMoveRightShortcutKey;
-    
-    self.growRightShortcutView.associatedUserDefaultsKey = MyGrowRightShortcutKey;
-    self.shrinkRightShortcutView.associatedUserDefaultsKey = MyShrinkRightShortcutKey;
-    
-    self.increaseGridWidthShortcutView.associatedUserDefaultsKey = MyIncreaseGridWidthShortcutKey;
-    self.decreaseGridWidthShortcutView.associatedUserDefaultsKey = MyDecreaseGridWidthShortcutKey;
-    
-    self.maximizeShortcutView.associatedUserDefaultsKey = MyMaximizeShortcutKey;
-    
-    self.focusWindowLeftShortcutView.associatedUserDefaultsKey = MyFocusWindowLeftShortcutKey;
-    self.focusWindowRightShortcutView.associatedUserDefaultsKey = MyFocusWindowRightShortcutKey;
-    self.focusWindowUpShortcutView.associatedUserDefaultsKey = MyFocusWindowUpShortcutKey;
-    self.focusWindowDownShortcutView.associatedUserDefaultsKey = MyFocusWindowDownShortcutKey;
-    
-    self.shrinkToLowerRowShortcutView.associatedUserDefaultsKey = MyShrinkToLowerRowShortcutKey;
-    self.shrinkToUpperRowShortcutView.associatedUserDefaultsKey = MyShrinkToUpperRowShortcutKey;
-    self.fillEntireColumnShortcutView.associatedUserDefaultsKey = MyFillEntireColumnShortcutKey;
+    NSUserDefaultsController *defaults = [NSUserDefaultsController sharedUserDefaultsController];
+
+    [self bindRecorder:self.alignAllToGridShortcutView toDefaultsKey:MyAlignAllToGridShortcutKey controller:defaults];
+    [self bindRecorder:self.alignThisToGridShortcutView toDefaultsKey:MyAlignThisToGridShortcutKey controller:defaults];
+
+    [self bindRecorder:self.moveNextScreenShortcutView toDefaultsKey:MyMoveNextScreenShortcutKey controller:defaults];
+    [self bindRecorder:self.movePrevScreenShortcutView toDefaultsKey:MyMovePrevScreenShortcutKey controller:defaults];
+
+    [self bindRecorder:self.moveLeftShortcutView toDefaultsKey:MyMoveLeftShortcutKey controller:defaults];
+    [self bindRecorder:self.moveRightShortcutView toDefaultsKey:MyMoveRightShortcutKey controller:defaults];
+
+    [self bindRecorder:self.growRightShortcutView toDefaultsKey:MyGrowRightShortcutKey controller:defaults];
+    [self bindRecorder:self.shrinkRightShortcutView toDefaultsKey:MyShrinkRightShortcutKey controller:defaults];
+
+    [self bindRecorder:self.increaseGridWidthShortcutView toDefaultsKey:MyIncreaseGridWidthShortcutKey controller:defaults];
+    [self bindRecorder:self.decreaseGridWidthShortcutView toDefaultsKey:MyDecreaseGridWidthShortcutKey controller:defaults];
+
+    [self bindRecorder:self.maximizeShortcutView toDefaultsKey:MyMaximizeShortcutKey controller:defaults];
+
+    [self bindRecorder:self.focusWindowLeftShortcutView toDefaultsKey:MyFocusWindowLeftShortcutKey controller:defaults];
+    [self bindRecorder:self.focusWindowRightShortcutView toDefaultsKey:MyFocusWindowRightShortcutKey controller:defaults];
+    [self bindRecorder:self.focusWindowUpShortcutView toDefaultsKey:MyFocusWindowUpShortcutKey controller:defaults];
+    [self bindRecorder:self.focusWindowDownShortcutView toDefaultsKey:MyFocusWindowDownShortcutKey controller:defaults];
+
+    [self bindRecorder:self.shrinkToLowerRowShortcutView toDefaultsKey:MyShrinkToLowerRowShortcutKey controller:defaults];
+    [self bindRecorder:self.shrinkToUpperRowShortcutView toDefaultsKey:MyShrinkToUpperRowShortcutKey controller:defaults];
+    [self bindRecorder:self.fillEntireColumnShortcutView toDefaultsKey:MyFillEntireColumnShortcutKey controller:defaults];
     
     [self.openAtLoginButton setState: [SDOpenAtLogin opensAtLogin] ? NSControlStateValueOn : NSControlStateValueOff];
     [self.toggleMarginsButton setState: [SDPreferences usesWindowMargins] ? NSControlStateValueOn : NSControlStateValueOff];
