@@ -3,51 +3,54 @@
 #import "SDAccessibility.h"
 #import "SDGridMath.h"
 #import "SDPreferencesWindowController.h"
-#import "MASShortcut+UserDefaults.h"
+#import <ShortcutRecorder/ShortcutRecorder.h>
 #import "SDWindow.h"
 #import "SDPreferences.h"
 
 @implementation SDGrid
 
 + (void) setup {
-    [MASShortcut setAllowsAnyHotkeyWithOptionModifier:YES];
-    
     [self bindDefaultsKey:MyAlignAllToGridShortcutKey action:^{ [self alignAllWindows]; }];
     [self bindDefaultsKey:MyAlignThisToGridShortcutKey action:^{ [self alignThisWindow]; }];
-    
+
     [self bindDefaultsKey:MyMovePrevScreenShortcutKey action:^{ [self moveToNextScreen]; }];
     [self bindDefaultsKey:MyMoveNextScreenShortcutKey action:^{ [self moveToPreviousScreen]; }];
-    
+
     [self bindDefaultsKey:MyMoveLeftShortcutKey action:^{ [self moveLeft]; }];
     [self bindDefaultsKey:MyMoveRightShortcutKey action:^{ [self moveRight]; }];
-    
+
     [self bindDefaultsKey:MyGrowRightShortcutKey action:^{ [self growRight]; }];
     [self bindDefaultsKey:MyShrinkRightShortcutKey action:^{ [self shrinkRight]; }];
-    
+
     [self bindDefaultsKey:MyIncreaseGridWidthShortcutKey action:^{ [self increaseGridWidth]; }];
     [self bindDefaultsKey:MyDecreaseGridWidthShortcutKey action:^{ [self decreaseGridWidth]; }];
-    
+
     [self bindDefaultsKey:MyMaximizeShortcutKey action:^{ [self maximize]; }];
-    
+
     [self bindDefaultsKey:MyFocusWindowLeftShortcutKey action:^{ [self focusWindowLeft]; }];
     [self bindDefaultsKey:MyFocusWindowRightShortcutKey action:^{ [self focusWindowRight]; }];
     [self bindDefaultsKey:MyFocusWindowUpShortcutKey action:^{ [self focusWindowUp]; }];
     [self bindDefaultsKey:MyFocusWindowDownShortcutKey action:^{ [self focusWindowDown]; }];
-    
+
     [self bindDefaultsKey:MyShrinkToLowerRowShortcutKey action:^{ [self shrinkToLower]; }];
     [self bindDefaultsKey:MyShrinkToUpperRowShortcutKey action:^{ [self shrinkToUpper]; }];
     [self bindDefaultsKey:MyFillEntireColumnShortcutKey action:^{ [self fillEntireColumn]; }];
 }
 
 + (void) bindDefaultsKey:(NSString*)key action:(dispatch_block_t)action {
-    [MASShortcut registerGlobalShortcutWithUserDefaultsKey:key handler:^{
+    NSString *keyPath = [NSString stringWithFormat:@"values.%@", key];
+    SRShortcutAction *shortcutAction = [SRShortcutAction shortcutActionWithKeyPath:keyPath
+                                                                          ofObject:[NSUserDefaultsController sharedUserDefaultsController]
+                                                                     actionHandler:^BOOL(SRShortcutAction *anAction) {
         dispatch_async(dispatch_get_main_queue(), ^{
             if ([[SDPreferencesWindowController singleton] showAccessibilityWarningIfNeeded])
                 return;
-            
+
             action();
         });
+        return YES;
     }];
+    [[SRGlobalShortcutMonitor sharedMonitor] addAction:shortcutAction forKeyEvent:SRKeyEventTypeDown];
 }
 
 #pragma mark -
