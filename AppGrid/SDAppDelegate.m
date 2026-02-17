@@ -45,7 +45,16 @@
         NSLog(@"Failed to load defaults.plist: %@", error);
         return;
     }
-    [[NSUserDefaults standardUserDefaults] registerDefaults:defaults];
+
+    // Remove old MASShortcut values (NSData) so registered defaults (NSDictionary) take effect.
+    NSUserDefaults *ud = [NSUserDefaults standardUserDefaults];
+    for (NSString *key in defaults) {
+        if ([[ud objectForKey:key] isKindOfClass:[NSData class]]) {
+            [ud removeObjectForKey:key];
+        }
+    }
+
+    [ud registerDefaults:defaults];
 }
 
 - (void) applicationDidFinishLaunching:(NSNotification *)aNotification {

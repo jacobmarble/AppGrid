@@ -16,6 +16,8 @@ profile
 *.moved-aside
 DerivedData
 .idea/
+*.profraw
+*.profdata
 
 /AppGrid.app
 /AppGrid-*.tgz
