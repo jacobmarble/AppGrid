@@ -7,7 +7,7 @@ release: $(TGZFILE) $(ZIPFILE)
 
 $(APPFILE): AppGrid AppGrid.xcodeproj
 	rm -rf $@
-	xcodebuild clean build
+	xcodebuild clean build -scheme AppGrid SYMROOT=$(CURDIR)/build
 	cp -R build/Release/AppGrid.app $@
 
 $(TGZFILE): $(APPFILE)

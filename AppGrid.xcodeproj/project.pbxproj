@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -38,6 +38,7 @@
 		AA0001072C000001000A0001 /* SDPreferences.m in Sources */ = {isa = PBXBuildFile; fileRef = 94D6C0C116E0DDD700868523 /* SDPreferences.m */; };
 		AA0001132C000001000A0001 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 94ED279B16E01A440044ED33 /* Cocoa.framework */; };
 		AA0002012C000002000A0001 /* ServiceManagement.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA0002022C000002000A0001 /* ServiceManagement.framework */; };
+		AA0003012C000003000A0001 /* ShortcutRecorder in Frameworks */ = {isa = PBXBuildFile; productRef = AA0003022C000003000A0001 /* ShortcutRecorder */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -108,6 +109,7 @@
 				94ED27F416E026370044ED33 /* Carbon.framework in Frameworks */,
 				94ED279C16E01A440044ED33 /* Cocoa.framework in Frameworks */,
 				AA0002012C000002000A0001 /* ServiceManagement.framework in Frameworks */,
+				AA0003012C000003000A0001 /* ShortcutRecorder in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -287,6 +289,9 @@
 			dependencies = (
 			);
 			name = AppGrid;
+			packageProductDependencies = (
+				AA0003022C000003000A0001 /* ShortcutRecorder */,
+			);
 			productName = AppGrid;
 			productReference = 94ED279816E01A440044ED33 /* AppGrid.app */;
 			productType = "com.apple.product-type.application";
@@ -319,7 +324,7 @@
 				ORGANIZATIONNAME = "Steven Degutis";
 			};
 			buildConfigurationList = 94ED279316E01A440044ED33 /* Build configuration list for PBXProject "AppGrid" */;
-			compatibilityVersion = "Xcode 3.2";
+			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -327,6 +332,9 @@
 				Base,
 			);
 			mainGroup = 94ED278F16E01A440044ED33;
+			packageReferences = (
+				AA0003032C000003000A0001 /* XCRemoteSwiftPackageReference "ShortcutRecorder" */,
+			);
 			productRefGroup = 94ED279916E01A440044ED33 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -604,6 +612,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		AA0003032C000003000A0001 /* XCRemoteSwiftPackageReference "ShortcutRecorder" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Kentzo/ShortcutRecorder.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.4.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AA0003022C000003000A0001 /* ShortcutRecorder */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA0003032C000003000A0001 /* XCRemoteSwiftPackageReference "ShortcutRecorder" */;
+			productName = ShortcutRecorder;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 94ED279016E01A440044ED33 /* Project object */;
 }
